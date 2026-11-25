@@ -50,6 +50,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       // The saved phosphor goes on <html> before React arrives.
       suppressHydrationWarning
     >
+      <head>
+        {/* Without a nonce, ui-sdk adds its CSS as constructed style sheets,
+            which the content security policy doesn't block. */}
+        <meta property="csp-nonce" />
+      </head>
       <body>
         <AppPreferences>
           <a
